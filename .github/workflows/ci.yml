@@ -63,14 +63,14 @@ jobs:
           dotnet tool run dotnet-ef migrations script --idempotent --project src/XFood.Infrastructure --startup-project src/XFood.Api --context XFoodDbContext --configuration Release --no-build --output .artifacts/schema/migrations.sql
           git rev-parse HEAD > .artifacts/schema/commit.txt
           cd .artifacts/schema && sha256sum migrations.sql > SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: backend-results-${{ github.run_id }}
           include-hidden-files: true
           path: .artifacts/tests
           retention-days: 14
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: schema-${{ github.sha }}
           include-hidden-files: true
@@ -100,7 +100,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -- --reporter=line,html
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: browser-results-${{ github.run_id }}
@@ -133,7 +133,7 @@ jobs:
           mkdir -p .artifacts/images
           docker save xfood-api:ci xfood-web:ci | gzip -1 > .artifacts/images/images.tar.gz
           cd .artifacts/images && sha256sum images.tar.gz > SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.release_images == true
         with:
           name: tested-images-${{ github.sha }}
@@ -142,7 +142,7 @@ jobs:
           retention-days: 2
           compression-level: 0
           if-no-files-found: error
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: container-results-${{ github.run_id }}
