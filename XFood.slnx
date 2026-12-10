@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="docs/modelo-datos.md" />
+    <File Path="docs/XFood_Arquitectura.md" />
+    <File Path="docs/XFood_Especificaciones.md" />
+    <File Path="docs/XFood_Informe_Desarrollo_y_Ramas.pdf" />
+    <File Path="docs/XFood_SRS.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/XFood.Api/XFood.Api.csproj" />
+    <Project Path="src/XFood.Application/XFood.Application.csproj" />
+    <Project Path="src/XFood.Domain/XFood.Domain.csproj" />
+    <Project Path="src/XFood.Infrastructure/XFood.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/XFood.Api.Tests/XFood.Api.Tests.csproj" />
+    <Project Path="tests/XFood.Architecture.Tests/XFood.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>
