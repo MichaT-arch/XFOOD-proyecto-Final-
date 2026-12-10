@@ -11,14 +11,14 @@ RUN dotnet tool restore
 ENV ConnectionStrings__XFood="Server=unused.invalid;Database=DesignTime"
 RUN dotnet tool run dotnet-ef migrations bundle --project src/XFood.Infrastructure --startup-project src/XFood.Api --context XFoodDbContext --configuration Release --output /bundle/efbundle
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS migrate
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS migrate
 WORKDIR /app
 COPY --from=migration-build /bundle/efbundle ./efbundle
 COPY --from=build /publish/appsettings.json ./appsettings.json
 USER $APP_UID
 ENTRYPOINT ["./efbundle"]
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 RUN mkdir -p /app/keys && chown "$APP_UID" /app/keys
 COPY --from=build /publish/ ./
